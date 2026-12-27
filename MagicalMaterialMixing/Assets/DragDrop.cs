@@ -11,6 +11,7 @@ public class DragDrop : MonoBehaviour
     public TestCombiner testCombiner;
 
     private GameObject collidedObject;
+    private Scene scene;
     
     Vector3 mousePositionOffset;
 
@@ -18,7 +19,7 @@ public class DragDrop : MonoBehaviour
     //Get the elementCombiner class from LogicManager so that we can use the CombineElements function
     private void Start()
     {
-        Scene scene = SceneManager.GetActiveScene();
+        scene = SceneManager.GetActiveScene();
         if (scene.name == "ExploreScene")
         {
             elementCombiner = GameObject.FindGameObjectWithTag("LogicManager").GetComponent<ElementCombiner>();
@@ -60,7 +61,15 @@ public class DragDrop : MonoBehaviour
     {
         if(collider2D.IsTouchingLayers())
         {
-            elementCombiner.CombineElements(gameObject, collidedObject);
+            if(scene.name == "ExploreScene")
+            {
+                elementCombiner.CombineElements(gameObject, collidedObject);
+            }
+            if(scene.name == "TestScene")
+            {
+                testCombiner.CombineElements(gameObject, collidedObject);
+
+            }
         }
     }
 }
