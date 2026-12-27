@@ -1,17 +1,24 @@
-Library
-Logs
-My project (2).sln
-.vsconfig
-.vs
-MagicalMaterialMixing.sln
-Temp
-MagicalMaterialMixing/.vs/MagicalMaterialMixing/v17/.suo
-MagicalMaterialMixing/.vs/MagicalMaterialMixing/v17/DocumentLayout.backup.json
-MagicalMaterialMixing/.vs/MagicalMaterialMixing/v17/DocumentLayout.json
-MagicalMaterialMixing/.vs/MagicalMaterialMixing/v17/.suo
-MagicalMaterialMixing/.vs/MagicalMaterialMixing/v17/DocumentLayout.backup.json
-MagicalMaterialMixing/.vs/MagicalMaterialMixing/v17/DocumentLayout.json
-/MagicalMaterialMixing/.vs
-*.meta
-MagicalMaterialMixing/Assembly-CSharp.csproj
-MagicalMaterialMixing/obj/Debug/DesignTimeResolveAssemblyReferencesInput.cache
+# Ignore everything by default
+*
+
+# Track root Git & documentation files
+!.gitignore
+!.gitattributes
+!README.md
+!LICENSE
+
+# Un-ignore the nested Unity project folder
+!MagicalMaterialMixing/
+
+# Track Unity's core folders
+!MagicalMaterialMixing/Assets/
+!MagicalMaterialMixing/Assets/**
+
+!MagicalMaterialMixing/ProjectSettings/
+!MagicalMaterialMixing/ProjectSettings/**
+
+!MagicalMaterialMixing/Packages/
+!MagicalMaterialMixing/Packages/**
+
+# Optional: Visual Studio workload config
+!MagicalMaterialMixing/.vsconfig
