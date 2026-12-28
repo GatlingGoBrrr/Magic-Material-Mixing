@@ -36,7 +36,9 @@ public class DragDrop : MonoBehaviour
 
     private Vector3 GetWorldMousePosition()
     {
-        return Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        Vector3 worldMousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        worldMousePosition.z = -0.1f;
+        return worldMousePosition;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

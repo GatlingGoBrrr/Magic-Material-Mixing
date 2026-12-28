@@ -9,6 +9,14 @@ public class ElementCombiner : MonoBehaviour
 {
     public GameObject newElement;
 
+    private Vector3 GetWorldMousePosition()
+    {
+        Vector3 worldMousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        worldMousePosition.z = -0.1f;
+        return worldMousePosition;
+    }
+
+
     IEnumerator waitSceneLoad(string scene)
     {
         yield return new WaitForSeconds(2);
@@ -21,7 +29,8 @@ public class ElementCombiner : MonoBehaviour
         {
             Destroy(element1);
             Destroy(element2);
-            Instantiate(newElement, new Vector3(0, 0, -0.1f), transform.rotation);
+            Instantiate(newElement, GetWorldMousePosition(), transform.rotation);
+            
             StartCoroutine(waitSceneLoad("Dialog1_2"));
             //SceneManager.LoadScene("Dialog1_3");
         } else

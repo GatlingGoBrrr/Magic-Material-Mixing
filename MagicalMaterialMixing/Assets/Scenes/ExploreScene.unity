@@ -227,6 +227,7 @@ MonoBehaviour:
   gameObject: {fileID: 433170278}
   collider2D: {fileID: 433170280}
   elementCombiner: {fileID: 0}
+  testCombiner: {fileID: 0}
 --- !u!212 &433170282
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -626,6 +627,7 @@ MonoBehaviour:
   gameObject: {fileID: 1033580512}
   collider2D: {fileID: 1033580513}
   elementCombiner: {fileID: 0}
+  testCombiner: {fileID: 0}
 --- !u!212 &1033580516
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -849,6 +851,7 @@ MonoBehaviour:
   gameObject: {fileID: 1665783815}
   collider2D: {fileID: 1665783816}
   elementCombiner: {fileID: 0}
+  testCombiner: {fileID: 0}
 --- !u!212 &1665783819
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -1027,6 +1030,7 @@ MonoBehaviour:
   gameObject: {fileID: 1862882472}
   collider2D: {fileID: 1862882474}
   elementCombiner: {fileID: 0}
+  testCombiner: {fileID: 0}
 --- !u!212 &1862882476
 SpriteRenderer:
   m_ObjectHideFlags: 0
