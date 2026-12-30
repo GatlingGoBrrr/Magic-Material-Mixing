@@ -1,5 +1,10 @@
-You: Here’s your Harlanite.
-Linda: Thanks, kiddo! Hey, this is pretty good!
-Linda: Well, I gotta skedaddle now, so you keep doing your thing!
-You: B-bye?
+!summon You right
+!summon Linda left
+!speak You
+Here’s your Harlanite.
+!speak Linda
+Thanks, kiddo! Hey, this is pretty good!
+Well, I gotta skedaddle now, so you keep doing your thing!
+!speak You
+B-bye?
 (Phew, that was a close one. Now, back to playing with what we have here…) DEMO ENDS HERE

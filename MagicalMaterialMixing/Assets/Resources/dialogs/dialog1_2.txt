@@ -1,11 +1,23 @@
+!summonSprite You right
+!speak You
 (Wait, someone’s there!)
-Linda: WALT, YA IN THERE?!
-Linda: Oh, who is this!
-You: Wait, I can explain-
-Linda: You must be the new helper Jack!
+!summonSprite Linda left
+!speak Linda
+WALT, YA IN THERE?!
+Oh, who is this!
+!speak You
+Wait, I can explain-
+!speak Linda
+You must be the new helper Jack!
+!speak You
 (My name is Kevin.)
-Linda: I heard Walt handpicked you to be our new helper. I know him, he doesn’t let just anyone in here. You really know your stuff!
-You: I- uh-
+!speak Linda
+I heard Walt handpicked you to be our new helper. I know him, he doesn’t let just anyone in here. You really know your stuff!
+!speak You
+I- uh-
 (I failed my chemistry class after setting my lab on fire.)
-Linda: Be a dear and make me a liter of Harlanite, would you? I need it as painkillers for my dog
+!speak Linda
+Be a dear and make me a liter of Harlanite, would you? I need it as painkillers for my dog
+!speak You
 (I can’t get caught. Wait, how did I make Harlanite again earlier? If I made what this person wants, I could probably pass as the new helper.)
+!loadScene TestScene
