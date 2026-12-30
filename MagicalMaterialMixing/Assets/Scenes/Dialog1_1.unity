@@ -286,6 +286,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Dialog: {fileID: 829383323}
+  character1: {fileID: -8368074541982187161, guid: 9f33a8ddb3a5cf74d83a878b34ad633e, type: 3}
+  character2: {fileID: 0}
+  dialogScript: {fileID: 4900000, guid: eb74297bb0f8001498d0d4191b6f5154, type: 3}
 --- !u!4 &188645936
 Transform:
   m_ObjectHideFlags: 0

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 91110bbc86c501740ad653047f4808b7
+guid: 9f33a8ddb3a5cf74d83a878b34ad633e
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: IMG_2732_0
+      name: You
       rect:
         serializedVersion: 2
         x: 486
@@ -121,7 +121,7 @@ TextureImporter:
         width: 640
         height: 1428
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -138,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 6648af891d1349d4b9cba1654a972987
     internalID: 0
     vertices: []
     indices: 
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      IMG_2732_0: -8368074541982187161
+      You: -8368074541982187161
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
