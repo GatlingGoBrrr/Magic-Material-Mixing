@@ -4,14 +4,15 @@ using TMPro;
 using System;
 using System.IO;
 using UnityEditor;
+using System.Collections.Generic;
 
 
 public class DialogManager : MonoBehaviour
 {
     public TextMeshProUGUI Dialog;
     public TextMeshProUGUI Speaker;
-    public Sprite character1; 
-    public Sprite character2;
+    public List<GameObject> characters;
+    public Transform canvas;
     public TextAsset dialogScript;
     private int dialogCount = 0;
     private string[] parsedDialog;
@@ -19,7 +20,7 @@ public class DialogManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        //parse dialog script and run first command to get the scene set up
+        //parse dialog script and run first commands to get the scene set up
         parsedDialog = parseTextAsset(dialogScript);
 
         foreach (string line in parsedDialog[dialogCount..])
@@ -34,28 +35,11 @@ public class DialogManager : MonoBehaviour
                 break;
             }
         }
-
-        //TODO set up start module <?> to run first command 
     }
 
     // Update is called once per frame
     void Update()
     {
-        //Scene scene = SceneManager.GetActiveScene();
-        //var parsedTa = parseTextAsset(ta);
-
-        // if (parsedDialog == null && dialogScript != null)
-        // {
-        //     parsedDialog = parseTextAsset(dialogScript);
-        // }
-        // if(parsedDialog != null)
-        // {0
-        //     if (parsedDialog.Length == 0 && dialogScript != null)
-        //     {
-        //         parsedDialog = parseTextAsset(dialogScript);
-        //     }
-        // }
-
         //iterates through dialogue script line as either command or dialog when mouse is clicked to progress through dialog
         if (Input.GetMouseButtonDown(0))
         {
@@ -93,17 +77,41 @@ public class DialogManager : MonoBehaviour
     //executes given command to further progress dialog
     void runCommand (string line)
     {
-        //Separate command and args in order to be analyzed separately
+        //Separate command and args and trim in order to be analyzed separately
         string[] parsedLine = line[1..].Split(' ');
         string command = parsedLine[0];
         string[] arg = parsedLine[1..];
+        for(int i = 0; i < arg.Length; i++)
+        {
+            arg[i] = arg[i].Trim();
+        }
 
         //List of commands
         //TODO  fill in command list
         if(command == "summonSprite")
         {
-            //TODO summon sprites left and/or right
+            //instantiate character and set anchor according to left or right to correctly position character on screen
             Debug.Log("Command: " + command + " Arg1: " + arg[0] + " Arg2: " + arg[1]);
+            GameObject character = characters.Find(character => character.name == arg[0]);
+            character = Instantiate<GameObject>(character, parent: canvas);
+            character.SetActive(true);
+            character.transform.SetSiblingIndex(1);
+            RectTransform characterRectTransform = character.GetComponent<RectTransform>();
+
+            if(arg[1] == "right")
+            {
+                characterRectTransform.anchorMin = new Vector2(1f, 0f);
+                characterRectTransform.anchorMax = new Vector2(1f, 0f);
+                characterRectTransform.pivot = new Vector2(1f, 0f);
+                characterRectTransform.anchoredPosition = new Vector2(-100f, 100f);   
+            }
+            if(arg[1] == "left")
+            {
+                characterRectTransform.anchorMin = new Vector2(0f, 0f);
+                characterRectTransform.anchorMax = new Vector2(0f, 0f);
+                characterRectTransform.pivot = new Vector2(0f, 0f);
+                characterRectTransform.anchoredPosition = new Vector2(100f, 100f);    
+            }
         }
 
         if(command == "speak")
