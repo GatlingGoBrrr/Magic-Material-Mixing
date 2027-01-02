@@ -114,6 +114,11 @@ public class DialogManager : MonoBehaviour
             }
         }
 
+        if(command == "deleteSprite")
+        {
+            Destroy(canvas.Find(arg[0] + "(Clone)").gameObject);
+        }
+
         if(command == "speak")
         {
             //TODO highlight characters
